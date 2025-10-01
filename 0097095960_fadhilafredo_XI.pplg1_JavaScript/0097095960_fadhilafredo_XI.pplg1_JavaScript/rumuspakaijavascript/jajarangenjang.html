@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Jajar Genjang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    function hitungJajarGenjang() {
+      let alas = parseFloat(document.getElementById("alas").value) || 0;
+      let tinggi = parseFloat(document.getElementById("tinggi").value) || 0;
+      let miring = parseFloat(document.getElementById("miring").value) || 0;
+
+      let luas = alas * tinggi;
+      let keliling = 2 * (alas + miring);
+
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      let canvas = document.getElementById("canvas");
+      let ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let scale = 5;
+      let offsetX = 50;
+      let offsetY = 250;
+      let dx = Math.sqrt(Math.max(0, (miring * miring) - (tinggi * tinggi))) * scale;
+
+      let A = {x: offsetX, y: offsetY};
+      let B = {x: offsetX + dx, y: offsetY - tinggi * scale};
+      let C = {x: B.x + alas * scale, y: B.y};
+      let D = {x: A.x + alas * scale, y: A.y};
+
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.lineTo(D.x, D.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(147,51,234,0.6)";
+      ctx.fill();
+      ctx.strokeStyle = "orange";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(B.x, B.y);
+      ctx.lineTo(B.x, A.y);
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "orange";
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      [A, B, C, D].forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = "red";
+        ctx.fill();
+      });
+
+      ctx.fillStyle = "black";
+      ctx.font = "14px Arial";
+      ctx.fillText("A", A.x - 15, A.y + 15);
+      ctx.fillText("B", B.x - 15, B.y - 5);
+      ctx.fillText("C", C.x + 5, C.y - 5);
+      ctx.fillText("D", D.x + 5, D.y + 15);
+    }
+  </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-lg">
+    <h2 class="text-2xl font-bold text-center mb-6 text-blue-700">Jajar Genjang Interaktif</h2>
+    
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Alas</label>
+        <input type="number" id="alas" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-purple-500 focus:border-purple-500 p-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Tinggi</label>
+        <input type="number" id="tinggi" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-purple-500 focus:border-purple-500 p-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Sisi Miring</label>
+        <input type="number" id="miring" class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:ring-purple-500 focus:border-purple-500 p-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Luas</label>
+        <input type="text" id="luas" disabled class="mt-1 block w-full rounded-lg bg-gray-100 border-gray-300 p-2 text-gray-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Keliling</label>
+        <input type="text" id="keliling" disabled class="mt-1 block w-full rounded-lg bg-gray-100 border-gray-300 p-2 text-gray-700">
+      </div>
+      <button type="button" onclick="hitungJajarGenjang()" class="w-full bg-blue-600 text-white font-semibold py-2 rounded-lg shadow-md hover:bg-blue-700 transition">
+        Hitung & Gambar
+      </button>
+    </div>
+
+    <h3 class="text-lg font-semibold mt-6 text-center">Visualisasi</h3>
+    <canvas id="canvas" width="500" height="300" class="border rounded-lg mx-auto mt-3"></canvas>
+  </div>
+</body>
+</html>

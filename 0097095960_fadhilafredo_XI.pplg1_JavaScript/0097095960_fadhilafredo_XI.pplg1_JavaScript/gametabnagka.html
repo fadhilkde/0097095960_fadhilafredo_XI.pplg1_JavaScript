@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Tebak Angka</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game-container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 300px;
+    }
+    h1 {
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    input {
+      padding: 10px;
+      width: 100px;
+      font-size: 16px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    #guessBtn {
+      background: #06b6d4;
+      color: white;
+    }
+    #restartBtn {
+      background: #ef4444;
+      color: white;
+    }
+    .message {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Tebak Angka</h1>
+    <p>Saya sudah pilih angka antara 1 sampai 100.<br>Coba tebak!</p>
+
+    <input type="number" id="guessInput" min="1" max="100" />
+    <br>
+    <button id="guessBtn">Tebak</button>
+    <button id="restartBtn">Restart</button>
+
+    <p class="message" id="message"></p>
+    <p>Jumlah percobaan: <span id="attempts">0</span></p>
+  </div>
+
+  <script>
+    let randomNumber;
+    let attempts;
+
+    function initGame() {
+      randomNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 0;
+      document.getElementById("message").textContent = "";
+      document.getElementById("attempts").textContent = attempts;
+      document.getElementById("guessInput").value = "";
+      console.log("Angka rahasia:", randomNumber); // bisa dicek di console
+    }
+
+    document.getElementById("guessBtn").addEventListener("click", function() {
+      const guess = parseInt(document.getElementById("guessInput").value);
+      if (isNaN(guess)) {
+        document.getElementById("message").textContent = "Masukkan angka valid!";
+        return;
+      }
+      attempts++;
+      document.getElementById("attempts").textContent = attempts;
+
+      if (guess === randomNumber) {
+        document.getElementById("message").textContent = "🎉 Benar! Angkanya adalah " + randomNumber;
+      } else if (guess < randomNumber) {
+        document.getElementById("message").textContent = "Terlalu kecil!";
+      } else {
+        document.getElementById("message").textContent = "Terlalu besar!";
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", initGame);
+
+    // mulai game pertama kali
+    initGame();
+  </script>
+</body>
+</html>

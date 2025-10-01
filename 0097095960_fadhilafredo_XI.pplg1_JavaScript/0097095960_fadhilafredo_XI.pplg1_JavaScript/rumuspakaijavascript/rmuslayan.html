@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hitung Layang-Layang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    function hitung() {
+      const d1 = parseFloat(document.getElementById("d1").value);
+      const d2 = parseFloat(document.getElementById("d2").value);
+      const a = parseFloat(document.getElementById("a").value);
+      const b = parseFloat(document.getElementById("b").value);
+
+      if (isNaN(d1) || isNaN(d2) || isNaN(a) || isNaN(b)) {
+        document.getElementById("output").innerText = "⚠️ Harap isi semua data!";
+        return;
+      }
+
+      const luas = (d1 * d2) / 2;
+      const keliling = 2 * (a + b);
+
+      document.getElementById("output").innerHTML = `
+        <p class="text-green-600">Luas Layang-layang: <b>${luas.toFixed(2)}</b></p>
+        <p class="text-blue-600">Keliling Layang-layang: <b>${keliling.toFixed(2)}</b></p>`;
+     
+      let canvas = document.getElementById("canvas");
+      let ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let centerX = canvas.width / 2;
+      let centerY = canvas.height / 2;
+
+      let halfD1 = d1 / 2 * 5; 
+      let halfD2 = d2 / 2 * 5; 
+
+      let A = {x: centerX, y: centerY - halfD1};
+      let C = {x: centerX, y: centerY + halfD1};
+      let B = {x: centerX + halfD2, y: centerY};
+      let D = {x: centerX - halfD2, y: centerY};
+
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.lineTo(D.x, D.y);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(59,130,246,0.3)";
+      ctx.fill();
+      ctx.strokeStyle = "blue";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      [A,B,C,D].forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, 2*Math.PI);
+        ctx.fillStyle = "red";
+        ctx.fill();
+      });
+    }
+  </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center mb-6 text-blue-700">Hitung Layang-Layang</h2>
+
+    <div class="space-y-3">
+      <div>
+        <label class="block text-sm font-medium">Diagonal 1</label>
+        <input type="number" id="d1" class="mt-1 block w-full border rounded-lg p-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Diagonal 2</label>
+        <input type="number" id="d2" class="mt-1 block w-full border rounded-lg p-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Sisi a</label>
+        <input type="number" id="a" class="mt-1 block w-full border rounded-lg p-2">
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Sisi b</label>
+        <input type="number" id="b" class="mt-1 block w-full border rounded-lg p-2">
+      </div>
+      <button onclick="hitung()" class="w-full bg-blue-600 text-white py-2 rounded-lg shadow">Hitung</button>
+    </div>
+
+    <div id="output" class="mt-4 text-center font-semibold"></div>
+
+    <h3 class="mt-6 text-center text-lg font-semibold">Visualisasi</h3>
+    <canvas id="canvas" width="300" height="300" class="border mx-auto mt-2 rounded-lg"></canvas>
+  </div>
+</body>
+</html>

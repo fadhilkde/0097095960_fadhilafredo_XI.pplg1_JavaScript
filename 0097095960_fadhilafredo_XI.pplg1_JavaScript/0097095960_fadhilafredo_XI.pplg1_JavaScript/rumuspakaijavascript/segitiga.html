@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Menghitung Luas Segitiga</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: #f4f4f4;
+      text-align: center;
+    }
+
+    .form-box {
+      background: #fff;
+      padding: 20px;
+      display: inline-block;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .form-group {
+      margin: 10px 0;
+    }
+
+    input[type="text"] {
+      padding: 5px;
+      width: 120px;
+      text-align: center;
+    }
+
+    input[type="button"] {
+      padding: 6px 12px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    canvas {
+      margin-top: 20px;
+      border: 1px solid #333;
+      background: #fff;
+    }
+  </style>
+  <script>
+    function hitungluas(){
+      let alas = parseFloat(document.getElementById("alas").value);
+      let tinggi = parseFloat(document.getElementById("tinggi").value);
+
+      if (isNaN(alas) || isNaN(tinggi)) {
+        alert("Masukkan angka yang benar untuk alas dan tinggi!");
+        return;
+      }
+
+      let luas = 0.5 * alas * tinggi;
+      document.getElementById("luas").value = luas.toFixed(2);
+
+      // Gambar segitiga
+      let canvas = document.getElementById("myCanvas");
+      let ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Skala agar segitiga muat di canvas
+      let scale = Math.min((canvas.width - 40) / alas, (canvas.height - 40) / tinggi);
+      let scaledAlas = alas * scale;
+      let scaledTinggi = tinggi * scale;
+
+      let startX = (canvas.width - scaledAlas) / 2;
+      let startY = canvas.height - 20;
+
+      ctx.beginPath();
+      ctx.moveTo(startX, startY); // titik kiri alas
+      ctx.lineTo(startX + scaledAlas, startY); // titik kanan alas
+      ctx.lineTo(startX + scaledAlas / 2, startY - scaledTinggi); // titik puncak segitiga
+      ctx.closePath();
+
+      ctx.fillStyle = "rgba(100,150,255,0.5)";
+      ctx.fill();
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+    }
+
+    function resetCanvas(){
+      document.getElementById("alas").value = "";
+      document.getElementById("tinggi").value = "";
+      document.getElementById("luas").value = "";
+
+      let canvas = document.getElementById("myCanvas");
+      let ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  </script>
+</head>
+<body>
+  <h2>Menghitung Luas Segitiga</h2>
+
+  <div class="form-box">
+    <div class="form-group">
+      <label>Alas:</label><br>
+      <input type="text" id="alas">
+    </div>
+
+    <div class="form-group">
+      <label>Tinggi:</label><br>
+      <input type="text" id="tinggi">
+    </div>
+
+    <div class="form-group">
+      <label>Luas:</label><br>
+      <input type="text" id="luas" disabled>
+    </div>
+
+    <input type="button" value="Hitung" onclick="hitungluas()">
+    <input type="button" value="Reset" onclick="resetCanvas()">
+  </div>
+
+  <br>
+  <canvas id="myCanvas" width="400" height="300"></canvas>
+</body>
+</html>
